@@ -1,0 +1,37 @@
+-- version: '3.8'
+services:
+  temporal:
+    container_name: temporal
+    image: temporalio/auto-setup:1.22.4
+    ports:
+      - "7233:7233"
+    environment:
+      - CASSANDRA_SEEDS=cassandra
+      - DYNAMIC_CONFIG_FILE_PATH=config/dynamicconfig/development.yaml
+    depends_on:
+      - cassandra
+    volumes:
+      - ./dynamicconfig:/etc/temporal/config/dynamicconfig
+
+  temporal-admin-tools:
+    container_name: temporal-admin-tools
+    image: temporalio/admin-tools:1.22.4
+    depends_on:
+      - temporal
+
+  temporal-web:
+    container_name: temporal-web
+    image: temporalio/web:1.15.0
+    environment:
+      - TEMPORAL_GRPC_ENDPOINT=temporal:7233
+      - TEMPORAL_PERMIT_WRITE_API=true
+    ports:
+      - "8088:8088"
+    depends_on:
+      - temporal
+
+  cassandra:
+    container_name: temporal-cassandra
+    image: cassandra:3.11.9
+    ports:
+      - "9042:9042"
