@@ -10,8 +10,10 @@ import (
 )
 
 func main() {
-	// Create the client object
-	c, err := client.Dial(client.Options{})
+	// Create the client object with explicit connection options
+	c, err := client.Dial(client.Options{
+		HostPort: "localhost:7233",
+	})
 	if err != nil {
 		log.Fatalln("Unable to create client", err)
 	}

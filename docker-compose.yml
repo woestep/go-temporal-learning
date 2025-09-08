@@ -1,23 +1,27 @@
--- version: '3.8'
 services:
+  postgresql:
+    container_name: temporal-postgresql
+    image: postgres:13
+    environment:
+      POSTGRES_USER: temporal
+      POSTGRES_PASSWORD: temporal
+      POSTGRES_DB: temporal
+    ports:
+      - "5432:5432"
+
   temporal:
     container_name: temporal
     image: temporalio/auto-setup:1.22.4
+    depends_on:
+      - postgresql
+    environment:
+      - DB=postgresql
+      - DB_PORT=5432
+      - POSTGRES_USER=temporal
+      - POSTGRES_PWD=temporal
+      - POSTGRES_SEEDS=postgresql
     ports:
       - "7233:7233"
-    environment:
-      - CASSANDRA_SEEDS=cassandra
-      - DYNAMIC_CONFIG_FILE_PATH=config/dynamicconfig/development.yaml
-    depends_on:
-      - cassandra
-    volumes:
-      - ./dynamicconfig:/etc/temporal/config/dynamicconfig
-
-  temporal-admin-tools:
-    container_name: temporal-admin-tools
-    image: temporalio/admin-tools:1.22.4
-    depends_on:
-      - temporal
 
   temporal-web:
     container_name: temporal-web
@@ -29,9 +33,3 @@ services:
       - "8088:8088"
     depends_on:
       - temporal
-
-  cassandra:
-    container_name: temporal-cassandra
-    image: cassandra:3.11.9
-    ports:
-      - "9042:9042"

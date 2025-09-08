@@ -1,141 +1,123 @@
 # Temporal Go Project
 
-This is a Go project using Temporal.io for workflow orchestration and Rancher Desktop for container management.
+This project demonstrates workflow orchestration using Temporal.io and Rancher Desktop for container management.
 
-## Project Structure
+## Setup Guide
 
-```
-.
-├── cmd
-│   ├── starter        # Workflow starter application
-│   └── worker         # Workflow worker application
-├── workflows          # Workflow and activity definitions
-└── docker-compose.yml # Local Temporal server setup
-```
+### Requirements
 
-## Prerequisites
+- Go 1.24.4 or later
+- Rancher Desktop with Docker
+- Temporal CLI
 
-- Go 1.21 or later
-- Rancher Desktop with Docker enabled
-- Temporal CLI (optional)
+### Quick Start
 
-## Getting Started
+1. Start the Temporal server:
 
-1. Start the Temporal server using Docker Compose:
    ```bash
    docker-compose up -d
    ```
 
 2. Start the worker:
+
    ```bash
    go run cmd/worker/main.go
    ```
 
-3. In a new terminal, run the workflow:
+3. Run the workflow:
+
    ```bash
    go run cmd/starter/main.go
    ```
 
-## Accessing Temporal Web UI
+The Temporal Web UI is available at [http://localhost:8233](http://localhost:8233).
 
-The Temporal Web UI is available at [http://localhost:8088](http://localhost:8088)
+## Project Structure
 
-## Development
+```bash
+.
+├── cmd/
+│   ├── starter/       # Workflow starter application
+│   └── worker/        # Workflow worker application
+├── workflows/         # Workflow and activity definitions
+└── docker-compose.yml # Local Temporal server setup
+```
 
-- The sample workflow is defined in `workflows/sample_workflow.go`
-- The sample activity is defined in `workflows/sample_activity.go`
-- The worker implementation is in `cmd/worker/main.go`
-- The workflow starter is in `cmd/starter/main.go`
+## Development Environment
 
-## Self Setup in conjuction with copilot setup above
+### Temporal Setup
 
-1. get Windows wsl up to date 
-1.1 wsl --install -d Ubuntu-24.04
-1.2 wsl --update
+1. Install Temporal CLI:
 
-2. download install rancher desktop (required wsl)
+   - Download from [temporal.io](https://temporal.io)
+   - Add to PATH
+   - Start development server: `temporal server start-dev`
 
-3. add recommended plugins from training outline (below)
+2. Verify Installation:
 
-## Training outline
+   - Access Web UI at [http://localhost:8233](http://localhost:8233)
+   - Run: `temporal workflow list`
 
-## Remember
-1. wsl --install to bring it up
-2. start rancher desktop
-3. in VSCode ... docker-compose up -d
+### Windows Setup
 
-# Temporal Go Development with TDD
+1. Install WSL:
 
-A comprehensive guide and project template for developing production-ready Temporal applications using Go with Test-Driven Development (TDD) methodology and Docker alternatives.
-
-## 🚀 Quick Start
-
-1. **Clone this repository**
    ```bash
-   git clone <your-repo-url>
-   cd temporal-go-tdd-project
+   wsl --install -d Ubuntu-24.04
+   wsl --update
    ```
 
-2. **Install prerequisites** (see [Development Environment Setup](#development-environment-setup))
+2. Install Rancher Desktop (requires WSL)
 
-3. **Start Temporal server**
-   ```bash
-   temporal server start-dev
-   ```
+3. Configure VS Code:
 
-4. **Run tests**
-   ```bash
-   go test -v -cover ./...
-   ```
+   - Install recommended extensions
+   - Set up Docker integration
 
-5. **Start developing with TDD!** 🎯
+This repository provides guidance for developing Temporal applications using Go, with a focus on Test-Driven Development (TDD).
 
-## 📋 Table of Contents
-
-- [Development Environment Setup](#development-environment-setup)
-- [Docker Alternatives](#docker-alternatives)
-- [Project Structure](#project-structure)
-- [TDD Methodology](#tdd-methodology)
-- [Getting Started](#getting-started)
-- [Testing Strategy](#testing-strategy)
-- [VSCode Configuration](#vscode-configuration)
-- [Development Workflow](#development-workflow)
-- [Deployment](#deployment)
-- [Resources](#resources)
-- [Contributing](#contributing)
-
-## 🛠 Development Environment Setup
+## Development Setup
 
 ### Prerequisites
 
-- **Go 1.21+** - [Download from golang.org](https://golang.org)
-- **VSCode** - [Download from code.visualstudio.com](https://code.visualstudio.com)
-- **Container Runtime** - See [Docker Alternatives](#docker-alternatives) section
-- **Temporal CLI** - [Installation guide](https://docs.temporal.io/cli)
+- Go 1.24.4 or later
+- VSCode with recommended extensions
+- Rancher Desktop
+- Temporal CLI
 
 ### Installation Steps
 
-1. **Install Go**
+1. Install Go 1.24.4:
    ```bash
    # Verify installation
    go version
    ```
 
-2. **Install Temporal CLI**
+2. Install Temporal CLI:
    ```bash
    # Download from temporal.io and add to PATH
    temporal --version
    ```
 
-3. **Setup VSCode Extensions** (see [VSCode Configuration](#vscode-configuration))
+3. Install Rancher Desktop:
+   - Download from [rancherdesktop.io](https://rancherdesktop.io)
+   - Requires WSL (Windows Subsystem for Linux)
 
-## 🐳 Docker Alternatives
+## Project Organization
 
-We support multiple container runtimes to avoid Docker Desktop licensing restrictions:
+The project is organized as follows:
 
-### Recommended Options
+- `cmd/` - Application entry points
+- `workflows/` - Temporal workflows and activities
+- `tests/` - Test suite
+- `docker/` - Container configuration
 
-#### 🥇 Rancher Desktop (Kubernetes-focused)
+### Recommended Tools
+
+- Rancher Desktop
+  - Free and open-source
+  - Includes Kubernetes support
+  - WSL integration
 **Best for:** Teams planning Kubernetes deployment, need local K8s environment
 
 ```bash
