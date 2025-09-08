@@ -581,6 +581,40 @@ See `.github/workflows/ci.yml` for complete GitHub Actions workflow with:
 - ✅ **Go Conventions** - Follow standard Go practices
 - ✅ **Documentation** - All public APIs must be documented
 
+### Configuration Management Standards
+
+- ✅ **No Hardcoding** - Never hardcode sensitive values like:
+  - Hosts/IP addresses
+  - Ports
+  - Usernames
+  - Passwords
+  - API keys
+  - Connection strings
+
+- ✅ **Configuration Hierarchy**
+  1. Environment Variables (runtime)
+  2. Configuration Files (deployment-specific)
+  3. Secrets Management (sensitive data)
+
+- ✅ **Configuration File Guidelines**
+  - Use `.env` for local development
+  - Use `config.yaml` or `config.json` for application configuration
+  - Keep example files (e.g., `config.example.yaml`) in version control
+  - Document all configuration options
+
+- ✅ **Secrets Management**
+  - Use a secrets manager in production (e.g., HashiCorp Vault, AWS Secrets Manager)
+  - Never commit secrets to version control
+  - Implement secrets rotation
+  - Use separate secrets for different environments
+
+- ✅ **Environment Separation**
+  - Maintain separate configurations for:
+    - Development
+    - Testing
+    - Staging
+    - Production
+
 ### Contribution Workflow
 
 1. Fork the repository

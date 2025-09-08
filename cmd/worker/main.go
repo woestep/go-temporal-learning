@@ -1,7 +1,10 @@
 package main
 
 import (
+	"io/ioutil"
 	"log"
+
+	"gopkg.in/yaml.v2"
 
 	"temporal-go/workflows"
 
@@ -10,9 +13,23 @@ import (
 )
 
 func main() {
-	// Create the client object with explicit connection options
+	// Load config
+	type Config struct {
+		Temporal struct {
+			HostPort string `yaml:"hostport"`
+		} `yaml:"temporal"`
+	}
+	var cfg Config
+	configData, err := ioutil.ReadFile("config.yaml")
+	if err != nil {
+		log.Fatalln("Unable to read config.yaml", err)
+	}
+	err = yaml.Unmarshal(configData, &cfg)
+	if err != nil {
+		log.Fatalln("Unable to parse config.yaml", err)
+	}
 	c, err := client.Dial(client.Options{
-		HostPort: "localhost:7233",
+		HostPort: cfg.Temporal.HostPort,
 	})
 	if err != nil {
 		log.Fatalln("Unable to create client", err)

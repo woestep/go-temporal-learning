@@ -1,0 +1,8 @@
+temporal:
+  hostport: "localhost:7233"
+  workflow_name: "Temporal"
+database:
+  user: "temporal"
+  password: "temporal"
+  db: "temporal"
+  port: 5432
