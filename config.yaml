@@ -1,6 +1,7 @@
 temporal:
   hostport: "localhost:7233"
   workflow_name: "Temporal"
+  task_queue: "sample-WoE-task-queue"
 database:
   user: "temporal"
   password: "temporal"
