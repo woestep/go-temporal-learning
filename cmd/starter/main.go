@@ -2,8 +2,8 @@ package main
 
 import (
 	"context"
-	"io/ioutil"
 	"log"
+	"os"
 
 	"gopkg.in/yaml.v2"
 
@@ -21,7 +21,7 @@ func main() {
 		} `yaml:"temporal"`
 	}
 	var cfg Config
-	configData, err := ioutil.ReadFile("config.yaml")
+	configData, err := os.ReadFile("config.yaml")
 	if err != nil {
 		log.Fatalln("Unable to read config.yaml", err)
 	}
