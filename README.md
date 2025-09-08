@@ -30,7 +30,7 @@ This project demonstrates workflow orchestration using Temporal.io and Rancher D
    go run cmd/starter/main.go
    ```
 
-The Temporal Web UI is available at [http://localhost:8233](http://localhost:8233).
+The Temporal Web UI is available at [http://localhost:8088](http://localhost:8088).
 
 ## Project Structure
 
@@ -55,7 +55,7 @@ The Temporal Web UI is available at [http://localhost:8233](http://localhost:823
 
 2. Verify Installation:
 
-   - Access Web UI at [http://localhost:8233](http://localhost:8233)
+   - Access Web UI at [http://localhost:8088](http://localhost:8088)
    - Run: `temporal workflow list`
 
 ### Windows Setup
@@ -88,12 +88,14 @@ This repository provides guidance for developing Temporal applications using Go,
 ### Installation Steps
 
 1. Install Go 1.24.4:
+
    ```bash
    # Verify installation
    go version
    ```
 
 2. Install Temporal CLI:
+
    ```bash
    # Download from temporal.io and add to PATH
    temporal --version
@@ -126,12 +128,14 @@ The project is organized as follows:
 ```
 
 **Pros:**
+
 - ✅ Free and open-source
 - ✅ Excellent Kubernetes integration
 - ✅ Cross-platform compatibility
 - ✅ Switch between containerd/dockerd runtimes
 
 #### 🥈 Podman Desktop (Security-focused)
+
 **Best for:** Security-conscious environments, avoiding Docker licensing
 
 ```bash
@@ -141,12 +145,14 @@ podman run hello-world
 ```
 
 **Pros:**
+
 - ✅ Daemonless architecture
 - ✅ Rootless containers by default
 - ✅ Docker-compatible CLI
 - ✅ Completely free for commercial use
 
 #### 🥉 OrbStack (Mac Performance)
+
 **Best for:** Mac developers prioritizing performance
 
 ```bash
@@ -155,12 +161,14 @@ podman run hello-world
 ```
 
 **Pros:**
+
 - ✅ Native macOS integration
 - ✅ Extremely fast startup times
 - ✅ Lightweight resource usage
 - ✅ Free for commercial use
 
 #### Alternative: Colima (CLI-focused)
+
 **Best for:** Developers preferring command-line tools
 
 ```bash
@@ -251,7 +259,7 @@ This project follows strict Test-Driven Development practices:
 temporal server start-dev --db-filename temporal.db --ui-port 8080
 ```
 
-Access Web UI at: http://localhost:8080
+Access Web UI at: <http://localhost:8080>
 
 ### 2. Initialize Go Module
 
@@ -442,17 +450,20 @@ Add to `.vscode/launch.json`:
 ### Daily TDD Workflow
 
 1. **Start Day**
+
    ```bash
    git pull origin main
    temporal server start-dev --db-filename temporal.db
    ```
 
 2. **Pick a Feature/User Story**
+
    ```
    Story: As a user, I want to process orders with payment validation
    ```
 
 3. **Write Acceptance Test First**
+
    ```go
    func TestOrderProcessing_PaymentValidation(t *testing.T) {
        // Given: An order with payment info
@@ -467,6 +478,7 @@ Add to `.vscode/launch.json`:
    - 🔵 Refactor with confidence
 
 5. **Commit Often**
+
    ```bash
    git add .
    git commit -m "feat: add payment validation with TDD"
@@ -534,6 +546,7 @@ CMD ["./temporal-worker"]
 ### CI/CD Pipeline
 
 See `.github/workflows/ci.yml` for complete GitHub Actions workflow with:
+
 - ✅ Automated testing on push/PR
 - ✅ Test coverage reporting
 - ✅ Container image building
